@@ -18,10 +18,12 @@ namespace SistemaChotaExpress.Controllers
     public class EncomiendaController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly IDocumentLookupService? _lookupService;
 
-        public EncomiendaController(AppDbContext context)
+        public EncomiendaController(AppDbContext context, IDocumentLookupService? lookupService = null)
         {
             _context = context;
+            _lookupService = lookupService;
         }
 
         [HttpGet]
@@ -833,13 +835,31 @@ namespace SistemaChotaExpress.Controllers
             if (!VerificarDocumentoEntrega(enc, dniEscaneado, out string docValidado))
             {
                 string dniLeido = ExtraerDocumentoDeEscaneo(dniEscaneado);
-                string detalleLeido = !string.IsNullOrWhiteSpace(dniLeido) ? $" ({dniLeido})" : "";
+                string nombreDniLeido = string.Empty;
+                if (_lookupService != null && Regex.IsMatch(dniLeido, @"^\d{8}$"))
+                {
+                    try
+                    {
+                        var consulta = await _lookupService.LookupDocumentAsync("DNI", dniLeido);
+                        if (consulta.Success && !string.IsNullOrWhiteSpace(consulta.NombreCompleto))
+                        {
+                            nombreDniLeido = consulta.NombreCompleto;
+                        }
+                    }
+                    catch { }
+                }
+
+                string detalleLeido = !string.IsNullOrWhiteSpace(dniLeido)
+                    ? (!string.IsNullOrWhiteSpace(nombreDniLeido) ? $" ({dniLeido} — {nombreDniLeido})" : $" ({dniLeido})")
+                    : "";
+
                 return Json(new
                 {
                     ok = false,
                     motivo = "DNI_INCORRECTO",
                     dniLeido,
-                    mensaje = $"DNI INCORRECTO: El documento escaneado{detalleLeido} NO pertenece al destinatario ({enc.NombreDestinatario}). Entrega BLOQUEADA.",
+                    nombreDniLeido,
+                    mensaje = $"DNI INCORRECTO: El DNI escaneado{detalleLeido} NO pertenece al destinatario autorizado ({enc.NombreDestinatario}). Entrega BLOQUEADA.",
                     encomienda = MapearEncomiendaJson(enc)
                 });
             }
