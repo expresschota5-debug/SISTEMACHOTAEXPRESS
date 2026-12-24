@@ -69,6 +69,51 @@ namespace SistemaChotaExpress.Services
                 return new LookupResult { Success = false, Mensaje = "El Carnet de Extranjería debe tener entre 8 y 12 caracteres." };
             }
 
+            var pasajeroCache = await _context.Pasajeros
+                .FirstOrDefaultAsync(p => p.TipoDocumento == tipoDocumento && p.NumeroDocumento == numeroDocumento);
+
+            if (pasajeroCache != null && !string.IsNullOrWhiteSpace(pasajeroCache.NombreCompleto))
+            {
+                return new LookupResult
+                {
+                    Success = true,
+                    TipoDocumento = pasajeroCache.TipoDocumento,
+                    Documento = pasajeroCache.NumeroDocumento,
+                    NombreCompleto = pasajeroCache.NombreCompleto,
+                    Direccion = string.Empty,
+                    Mensaje = "Datos recuperados de la base de datos local (sin consumir API)."
+                };
+            }
+
+            if (tipoDocumento == "DNI")
+            {
+                var encLocal = await _context.Encomiendas
+                    .OrderByDescending(e => e.FechaRegistro)
+                    .FirstOrDefaultAsync(e => e.DniDestinatario == numeroDocumento || e.DniRemitente == numeroDocumento);
+
+                if (encLocal != null)
+                {
+                    string nombreLocal = encLocal.DniDestinatario == numeroDocumento
+                        ? encLocal.NombreDestinatario
+                        : encLocal.NombreRemitente;
+
+                    if (!string.IsNullOrWhiteSpace(nombreLocal))
+                    {
+                        string nombreNorm = nombreLocal.Trim().ToUpper();
+                        await GuardarEnPasajerosLocalAsync("DNI", numeroDocumento, nombreNorm);
+                        return new LookupResult
+                        {
+                            Success = true,
+                            TipoDocumento = "DNI",
+                            Documento = numeroDocumento,
+                            NombreCompleto = nombreNorm,
+                            Direccion = string.Empty,
+                            Mensaje = "Datos recuperados del historial local (sin consumir API)."
+                        };
+                    }
+                }
+            }
+
             string? tokenJsonPe = _configuration["DocumentLookup:JsonPeToken"];
             string? tokenDecolecta = _configuration["DocumentLookup:DecolectaToken"];
             string? tokenApisPeruCom = _configuration["DocumentLookup:ApisPeruComToken"];
@@ -386,13 +431,14 @@ namespace SistemaChotaExpress.Services
 
                                 if (!string.IsNullOrWhiteSpace(razonSocial))
                                 {
+                                    await GuardarEnPasajerosLocalAsync("RUC", numeroDocumento, razonSocial.Trim().ToUpper());
                                     return new LookupResult
                                     {
                                         Success = true,
                                         TipoDocumento = "RUC",
                                         Documento = numeroDocumento,
-                                        NombreCompleto = razonSocial.ToUpper(),
-                                        Direccion = direccion.ToUpper(),
+                                        NombreCompleto = razonSocial.Trim().ToUpper(),
+                                        Direccion = direccion.Trim().ToUpper(),
                                         Mensaje = "Datos verificados en SUNAT en tiempo real."
                                     };
                                 }
@@ -476,49 +522,6 @@ namespace SistemaChotaExpress.Services
                 catch (Exception ex)
                 {
                     Console.WriteLine($"[DocumentLookupService] Error consultando json.pe DNI: {ex.Message}");
-                }
-            }
-
-            var pasajeroDb = await _context.Pasajeros
-                .FirstOrDefaultAsync(p => p.TipoDocumento == tipoDocumento && p.NumeroDocumento == numeroDocumento);
-
-            if (pasajeroDb != null && !string.IsNullOrWhiteSpace(pasajeroDb.NombreCompleto))
-            {
-                return new LookupResult
-                {
-                    Success = true,
-                    TipoDocumento = pasajeroDb.TipoDocumento,
-                    Documento = pasajeroDb.NumeroDocumento,
-                    NombreCompleto = pasajeroDb.NombreCompleto,
-                    Direccion = string.Empty,
-                    Mensaje = "Datos obtenidos del historial de pasajeros local."
-                };
-            }
-
-            if (tipoDocumento == "DNI")
-            {
-                var encLocal = await _context.Encomiendas
-                    .OrderByDescending(e => e.FechaRegistro)
-                    .FirstOrDefaultAsync(e => e.DniDestinatario == numeroDocumento || e.DniRemitente == numeroDocumento);
-
-                if (encLocal != null)
-                {
-                    string nombreLocal = encLocal.DniDestinatario == numeroDocumento
-                        ? encLocal.NombreDestinatario
-                        : encLocal.NombreRemitente;
-
-                    if (!string.IsNullOrWhiteSpace(nombreLocal))
-                    {
-                        return new LookupResult
-                        {
-                            Success = true,
-                            TipoDocumento = "DNI",
-                            Documento = numeroDocumento,
-                            NombreCompleto = nombreLocal.Trim().ToUpper(),
-                            Direccion = string.Empty,
-                            Mensaje = "Datos obtenidos del historial de encomiendas."
-                        };
-                    }
                 }
             }
 
