@@ -701,62 +701,56 @@
                                         <div class="bus-wheel bus-wheel-right-rear" title="Llanta Trasera Derecha"></div>
 
                                         <div class="bus-inner-cabin position-relative">
-                                            <div class="bus-title text-center text-danger fw-bold mb-2 fs-9">Piso 1 - Minib&uacute;s Panor&aacute;mico (30 Asientos)</div>
-
-<div class="d-flex justify-content-between align-items-center px-1 mb-2">
-                                                <div class="driver-wheel" title="Chofer">
-                                                    <i class="fa-solid fa-circle-radiation text-muted" style="transform: rotate(45deg); font-size: 1.6rem;"></i>
-                                                </div>
-                                                <div class="text-center text-muted fs-9 fw-bold">
-                                                    <i class="fa-solid fa-arrow-up me-1"></i> FRENTE
-                                                </div>
-                                                <div class="door-text-badge" title="Puerta de Ingreso">
-                                                    <i class="fa-solid fa-door-open me-1"></i> PUERTA
-                                                </div>
-                                            </div>
+                                            <div class="bus-title text-center text-danger fw-bold mb-2 fs-9">Piso 1 - Minib&uacute;s (29 Pasajeros + 1 Copiloto)</div>
 
                                             <div class="seats-grid seats-grid-30">
-                                                
-                                                <div class="pasadizo-vertical-text" style="grid-row: 1 / 7; grid-column: 3 / 5;" title="Pasadizo Central">
+                                                <div class="driver-wheel d-flex align-items-center justify-content-center" style="grid-row: 1; grid-column: 1 / 3;" title="Conductor / Timón">
+                                                    <i class="fa-solid fa-circle-radiation text-muted" style="transform: rotate(45deg); font-size: 1.7rem;"></i>
+                                                </div>
+                                                <div class="text-center text-muted fw-bold d-flex align-items-center justify-content-center" style="grid-row: 1; grid-column: 3 / 5; font-size: 0.62rem;">
+                                                    <span><i class="fa-solid fa-door-open text-warning me-1"></i>COPILOTO / 2° CHOFER</span>
+                                                </div>
+                                                @Html.Raw(RenderSeatHtml(30, asientosOcupados, asientosReservados, 1, 5, "Copiloto / 2do Chofer o Pasajero Adicional"))
+
+                                                <div class="pasadizo-vertical-text" style="grid-row: 2 / 8; grid-column: 3;" title="Pasadizo Central">
                                                     <span class="pasadizo-large">P<br>A<br>S<br>A<br>D<br>I<br>Z<br>O</span>
                                                 </div>
 
-@Html.Raw(RenderSeatHtml(1, asientosOcupados, asientosReservados, 1, 1))
-                                                @Html.Raw(RenderSeatHtml(2, asientosOcupados, asientosReservados, 1, 2))
-                                                @Html.Raw(RenderSeatHtml(3, asientosOcupados, asientosReservados, 1, 5))
-                                                @Html.Raw(RenderSeatHtml(4, asientosOcupados, asientosReservados, 1, 6))
+                                                @Html.Raw(RenderSeatHtml(1, asientosOcupados, asientosReservados, 2, 1))
+                                                @Html.Raw(RenderSeatHtml(2, asientosOcupados, asientosReservados, 2, 2))
+                                                @Html.Raw(RenderSeatHtml(3, asientosOcupados, asientosReservados, 2, 4))
+                                                @Html.Raw(RenderSeatHtml(4, asientosOcupados, asientosReservados, 2, 5))
 
-@Html.Raw(RenderSeatHtml(5, asientosOcupados, asientosReservados, 2, 1))
-                                                @Html.Raw(RenderSeatHtml(6, asientosOcupados, asientosReservados, 2, 2))
-                                                @Html.Raw(RenderSeatHtml(7, asientosOcupados, asientosReservados, 2, 5))
-                                                @Html.Raw(RenderSeatHtml(8, asientosOcupados, asientosReservados, 2, 6))
+                                                @Html.Raw(RenderSeatHtml(5, asientosOcupados, asientosReservados, 3, 1))
+                                                @Html.Raw(RenderSeatHtml(6, asientosOcupados, asientosReservados, 3, 2))
+                                                @Html.Raw(RenderSeatHtml(7, asientosOcupados, asientosReservados, 3, 4))
+                                                @Html.Raw(RenderSeatHtml(8, asientosOcupados, asientosReservados, 3, 5))
 
-@Html.Raw(RenderSeatHtml(9, asientosOcupados, asientosReservados, 3, 1))
-                                                @Html.Raw(RenderSeatHtml(10, asientosOcupados, asientosReservados, 3, 2))
-                                                @Html.Raw(RenderSeatHtml(11, asientosOcupados, asientosReservados, 3, 5))
-                                                @Html.Raw(RenderSeatHtml(12, asientosOcupados, asientosReservados, 3, 6))
+                                                @Html.Raw(RenderSeatHtml(9, asientosOcupados, asientosReservados, 4, 1))
+                                                @Html.Raw(RenderSeatHtml(10, asientosOcupados, asientosReservados, 4, 2))
+                                                @Html.Raw(RenderSeatHtml(11, asientosOcupados, asientosReservados, 4, 4))
+                                                @Html.Raw(RenderSeatHtml(12, asientosOcupados, asientosReservados, 4, 5))
 
-@Html.Raw(RenderSeatHtml(13, asientosOcupados, asientosReservados, 4, 1))
-                                                @Html.Raw(RenderSeatHtml(14, asientosOcupados, asientosReservados, 4, 2))
-                                                @Html.Raw(RenderSeatHtml(15, asientosOcupados, asientosReservados, 4, 5))
-                                                @Html.Raw(RenderSeatHtml(16, asientosOcupados, asientosReservados, 4, 6))
+                                                @Html.Raw(RenderSeatHtml(13, asientosOcupados, asientosReservados, 5, 1))
+                                                @Html.Raw(RenderSeatHtml(14, asientosOcupados, asientosReservados, 5, 2))
+                                                @Html.Raw(RenderSeatHtml(15, asientosOcupados, asientosReservados, 5, 4))
+                                                @Html.Raw(RenderSeatHtml(16, asientosOcupados, asientosReservados, 5, 5))
 
-@Html.Raw(RenderSeatHtml(17, asientosOcupados, asientosReservados, 5, 1))
-                                                @Html.Raw(RenderSeatHtml(18, asientosOcupados, asientosReservados, 5, 2))
-                                                @Html.Raw(RenderSeatHtml(19, asientosOcupados, asientosReservados, 5, 5))
-                                                @Html.Raw(RenderSeatHtml(20, asientosOcupados, asientosReservados, 5, 6))
+                                                @Html.Raw(RenderSeatHtml(17, asientosOcupados, asientosReservados, 6, 1))
+                                                @Html.Raw(RenderSeatHtml(18, asientosOcupados, asientosReservados, 6, 2))
+                                                @Html.Raw(RenderSeatHtml(19, asientosOcupados, asientosReservados, 6, 4))
+                                                @Html.Raw(RenderSeatHtml(20, asientosOcupados, asientosReservados, 6, 5))
 
-@Html.Raw(RenderSeatHtml(21, asientosOcupados, asientosReservados, 6, 1))
-                                                @Html.Raw(RenderSeatHtml(22, asientosOcupados, asientosReservados, 6, 2))
-                                                @Html.Raw(RenderSeatHtml(23, asientosOcupados, asientosReservados, 6, 5))
-                                                @Html.Raw(RenderSeatHtml(24, asientosOcupados, asientosReservados, 6, 6))
+                                                @Html.Raw(RenderSeatHtml(21, asientosOcupados, asientosReservados, 7, 1))
+                                                @Html.Raw(RenderSeatHtml(22, asientosOcupados, asientosReservados, 7, 2))
+                                                @Html.Raw(RenderSeatHtml(23, asientosOcupados, asientosReservados, 7, 4))
+                                                @Html.Raw(RenderSeatHtml(24, asientosOcupados, asientosReservados, 7, 5))
 
-@Html.Raw(RenderSeatHtml(25, asientosOcupados, asientosReservados, 7, 1))
-                                                @Html.Raw(RenderSeatHtml(26, asientosOcupados, asientosReservados, 7, 2))
-                                                @Html.Raw(RenderSeatHtml(27, asientosOcupados, asientosReservados, 7, 3))
-                                                @Html.Raw(RenderSeatHtml(28, asientosOcupados, asientosReservados, 7, 4))
-                                                @Html.Raw(RenderSeatHtml(29, asientosOcupados, asientosReservados, 7, 5))
-                                                @Html.Raw(RenderSeatHtml(30, asientosOcupados, asientosReservados, 7, 6))
+                                                @Html.Raw(RenderSeatHtml(25, asientosOcupados, asientosReservados, 8, 1))
+                                                @Html.Raw(RenderSeatHtml(26, asientosOcupados, asientosReservados, 8, 2))
+                                                @Html.Raw(RenderSeatHtml(27, asientosOcupados, asientosReservados, 8, 3))
+                                                @Html.Raw(RenderSeatHtml(28, asientosOcupados, asientosReservados, 8, 4))
+                                                @Html.Raw(RenderSeatHtml(29, asientosOcupados, asientosReservados, 8, 5))
                                             </div>
                                         </div>
                                     </div>
@@ -897,7 +891,7 @@
 </div>
 
 @functions {
-    public string RenderSeatHtml(int seatNumber, List<int> occupied, List<int> reserved, int row, int col)
+    public string RenderSeatHtml(int seatNumber, List<int> occupied, List<int> reserved, int row, int col, string? extraInfo = null)
     {
         string cssClass = "seat-available";
         string statusText = "Disponible (Clic para seleccionar)";
@@ -913,9 +907,10 @@
             statusText = "Reservado (Clic para ver detalles o anular)";
         }
 
+        string labelExtra = !string.IsNullOrWhiteSpace(extraInfo) ? $" - {extraInfo}" : "";
         return $@"
         <button type=""button"" class=""seat-box {cssClass}"" style=""grid-row: {row}; grid-column: {col};"" 
-                data-seat=""{seatNumber}"" title=""Asiento {seatNumber} ({statusText})"">
+                data-seat=""{seatNumber}"" title=""Asiento {seatNumber}{labelExtra} ({statusText})"">
             <span class=""seat-num"">{seatNumber}</span>
         </button>";
     }
